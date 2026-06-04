@@ -1,0 +1,129 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-warm: var(--warm);
+  --color-mist: var(--mist);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Jost", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.25rem;
+  /* Brand palette converted to oklch */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.25 0.005 250);          /* #2c2c2c */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.25 0.005 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.005 250);
+  --primary: oklch(0.555 0.072 220);            /* #1d768d */
+  --primary-foreground: oklch(0.99 0 0);
+  --primary-hover: oklch(0.47 0.066 220);       /* #155f73 */
+  --secondary: oklch(0.97 0.012 220);
+  --secondary-foreground: oklch(0.25 0.005 250);
+  --muted: oklch(0.96 0.005 250);
+  --muted-foreground: oklch(0.5 0.01 250);
+  --accent: oklch(0.95 0.024 220);              /* #e8f4f7 */
+  --accent-foreground: oklch(0.25 0.005 250);
+  --warm: oklch(0.965 0.009 75);                /* #f7f3ef */
+  --mist: oklch(0.95 0.024 220);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.92 0.006 250);
+  --input: oklch(0.92 0.006 250);
+  --ring: oklch(0.555 0.072 220);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .font-serif { font-family: var(--font-serif); }
+  .font-sans  { font-family: var(--font-sans); }
+
+  .hairline { border-top: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent); }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--primary);
+    font-weight: 500;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: var(--primary); color: var(--primary-foreground);
+    padding: 0.95rem 1.6rem; border-radius: 999px;
+    font-size: 0.92rem; letter-spacing: 0.04em;
+    transition: background .35s ease, transform .35s ease, box-shadow .35s ease;
+    box-shadow: 0 1px 0 color-mix(in oklab, var(--primary) 40%, transparent);
+  }
+  .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: .5rem;
+    color: var(--foreground);
+    padding: 0.85rem 0; font-size: 0.92rem;
+    border-bottom: 1px solid color-mix(in oklab, var(--foreground) 25%, transparent);
+    transition: color .3s ease, border-color .3s ease;
+  }
+  .btn-ghost:hover { color: var(--primary); border-color: var(--primary); }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .grain::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(0,0,0,0.025) 1px, transparent 1px);
+    background-size: 3px 3px; mix-blend-mode: multiply; opacity: .35;
+  }
+}

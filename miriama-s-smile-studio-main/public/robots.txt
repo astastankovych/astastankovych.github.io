@@ -1,0 +1,5 @@
+User-agent: *
+Disallow:
+
+# Заміни на фактичний URL сайту, якщо відомий
+Sitemap: /sitemap.xml
